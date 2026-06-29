@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FigureStyle — Panduan Mode & Tipe Tubuh</title>
+    <link rel="icon" href="data:,">
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">FigureStyle</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#body-types">Tipe Tubuh</a></li>
+            <li><a href="#styling">Styling</a></li>
+            <li><a href="#ai-finder">AI Finder</a></li>
+        </ul>
+        <button class="nav-cta" onclick="scrollToAI()">Coba AI</button>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-eyebrow">Panduan Fashion Pribadi</div>
+        <h1 class="hero-title">
+            setiap bentuk tubuh <br/>
+            <em> punya ceritanya sendiri.</em>
+        </h1>
+        <p class="hero-sub">
+            Temukan tipe tubuhmu, pilih baju yang menonjolkan keindahanmu,
+      dan biarkan AI membantu menemukannya.
+        </p>
+        <div class="hero-actions">
+            <button  class="btn-primary" onclick="document.getElementById('body-types').scrollIntoView({behavior:'smooth'})">
+        Temukan Tipe Tubuhku
+        </button>
+            <button class="btn-ghost" onclick="scrollToAI()">
+                Cari Baju dengan AI
+            </button>
+        </div>
+        <div class="hero-shapes">
+            <span class="shape s1"></span>
+            <span class="shape s2"></span>
+            <span class="shape s3"></span>
+        </div>
+    </section>
+    <section class="section" id="body-types">
+        <div class="section-harder">
+            <span class="eyebrow">Lima Tipe Tubuh</span>
+            <h2>Kenali Bentuk Tubuhmu</h2>
+            <p class="section-desc">Klik kartu untuk melihat panduan lengkap rekomendasi baju yang cocok untuk bentuk tubuhmu.</p>
+        </div>
+        <div class="body-card" data-type="hourglass" onclick="openModal('hourglass')">
+            <div class="card-shape">
+                <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20,10 Q40,8 60,10 L55,55 Q40,62 25,55 Z" fill="var(--accent)"/>
+            <ellipse cx="40" cy="58" rx="12" ry="6" fill="var(--accent-muted)"/>
+            <path d="M25,60 Q40,66 55,60 L62,110 Q40,112 18,110 Z" fill="var(--accent)"/>
+                </svg>
+            </div>
+            <div class="card-info">
+                <h3>Hourglass</h3>
+                <p>Bahu & pinggul seimbang, pinggang ramping</p>
+                <span class="card-tag">Paling Proporsional</span>
+            </div>
+        </div>
+        <div class="body-card" data-types="pear" onclick="openModal('pear')">
+            <div class="card-shape">
+            <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28,10 Q40,8 52,10 L50,50 Q40,54 30,50 Z" fill="var(--accent)"/>
+            <ellipse cx="40" cy="52" rx="10" ry="5" fill="var(--accent-muted)"/>
+            <path d="M30,54 Q40,58 50,54 L65,110 Q40,115 15,110 Z" fill="var(--accent)"/>
+          </svg>
+            </div>
+            <div class="card-info">
+                <h3>Pear/ Triangle</h3>
+                <p>Pinggul lebih lebar dari bahu.</p>
+                <span class="card-tag">Feminim & Lembut</span>
+            </div>    
+        </div>
+        <div class="body-card" data-type="apple" onclick="openModal('apple')">
+        <div class="card-shape">
+          <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18,10 Q40,7 62,10 L65,60 Q40,75 15,60 Z" fill="var(--accent)"/>
+            <ellipse cx="40" cy="63" rx="18" ry="8" fill="var(--accent-muted)"/>
+            <path d="M22,66 Q40,70 58,66 L60,110 Q40,112 20,110 Z" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <h3>Apple / Round</h3>
+          <p>Bagian tengah lebih penuh, bahu & pinggul seimbang</p>
+          <span class="card-tag">Kuat & Berenergi</span>
+        </div>
+      </div>
+ 
+=      <div class="body-card" data-type="rectangle" onclick="openModal('rectangle')">
+        <div class="card-shape">
+          <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="22" y="10" width="36" height="100" rx="6" fill="var(--accent)"/>
+            <rect x="28" y="52" width="24" height="16" rx="4" fill="var(--accent-muted)"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <h3>Rectangle</h3>
+          <p>Bahu, pinggang & pinggul hampir sama lebar</p>
+          <span class="card-tag">Atletis & Modern</span>
+        </div>
+      </div>
+ 
+      <div class="body-card" data-type="inverted" onclick="openModal('inverted')">
+        <div class="card-shape">
+          <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12,10 Q40,8 68,10 L58,60 Q40,65 22,60 Z" fill="var(--accent)"/>
+            <ellipse cx="40" cy="62" rx="16" ry="7" fill="var(--accent-muted)"/>
+            <path d="M24,64 Q40,68 56,64 L52,110 Q40,112 28,110 Z" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <h3>Inverted Triangle</h3>
+          <p>Bahu lebih lebar, pinggul lebih sempit</p>
+          <span class="card-tag">Tegap & Percaya Diri</span>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+
+  <section class="section section-dark" id="styling">
+    <div class="section-harder">
+        <span class="eyebrow">Panduan Styling</span>
+        <h2>Tips Berpakaian Sesuai Tipe Tubuh</h2>
+    </div>
+    <div class="styling-tabs">
+        <div class="tab-buttons">
+              <button class="tab-btn active" onclick="switchTab('casual')">Casual</button>
+        <button class="tab-btn" onclick="switchTab('formal')">Formal</button>
+        <button class="tab-btn" onclick="switchTab('streetwear')">Streetwear</button>
+        <button class="tab-btn" onclick="switchTab('evening')">Evening</button>
+        </div>
+        <div class="tab-content" id="tab-casual">
+            <div class="styling-grid" id="styling-cards">
+        </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="ai-finder">
+    <div class="section-header">
+      <span class="eyebrow">Didukung AI</span>
+      <h2>Temukan Baju Impianmu</h2>
+      <p class="section-desc">
+        Ceritakan tipe tubuhmu, acara, warna favorit — AI kami akan merekomendasikan
+        pilihan outfit lengkap untukmu.
+      </p>
+    </div>
+ 
+    <div class="ai-container">
+      <div class="ai-chat-box" id="ai-chat-box">
+        <div class="chat-message assistant">
+          <span class="chat-avatar">✦</span>
+          <div class="chat-bubble">
+            Halo! Aku FigureStyle AI. Ceritakan sedikit tentang dirimu — tipe tubuhmu, acara apa yang kamu persiapkan, dan warna atau gaya yang kamu suka. Aku akan rekomendasikan outfit terbaik untukmu! 
+          </div>
+        </div>
+      </div>
+ 
+      <div class="ai-input-row">
+        <div class="quick-chips" id="quick-chips">
+          <button class="chip" onclick="insertChip('Aku bertubuh pear, mau ke kondangan')">Kondangan (Pear)</button>
+          <button class="chip" onclick="insertChip('Aku bertubuh hourglass, outfit kerja formal')">Kerja Formal (Hourglass)</button>
+          <button class="chip" onclick="insertChip('Aku bertubuh apple, outfit santai sehari-hari')">Casual (Apple)</button>
+          <button class="chip" onclick="insertChip('Aku bertubuh rectangle, mau tampil edgy streetwear')">Streetwear (Rectangle)</button>
+        </div>
+        <div class="input-wrapper">
+          <textarea
+            id="ai-input"
+            placeholder="Contoh: Aku bertubuh pear, mau ke pesta, suka warna earth tone..."
+            rows="2"
+            onkeydown="handleEnter(event)"
+          ></textarea>
+          <button class="send-btn" id="send-btn" onclick="sendMessage()">
+            <span id="send-icon">→</span>
+          </button>
+        </div>
+        <p class="ai-disclaimer">✦ Respons dihasilkan oleh Groq AI · Hasil bersifat rekomendasi umum</p>
+      </div>
+    </div>
+  </section>
+ 
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+ 
+  <footer class="footer">
+    <div class="footer-logo">FigureStyle</div>
+    <p>Panduan fashion berbasis tipe tubuh dengan teknologi AI.</p>
+    <p class="footer-small">© 2026 FigureStyle · Dibuat untuk perempuan Indonesia</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
